@@ -13,11 +13,11 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 20.20.2
           registry-url: https://registry.npmjs.org
@@ -33,6 +33,6 @@ jobs:
         run: zip -r "${{ steps.get_version.outputs.VERSION }}.zip" . -x '.github**' -x '.git**' -x '.gitignore' -x '.gitattributes'
 
       - name: Upload release asset
-        uses: softprops/action-gh-release@v3.0.4
+        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
         with:
           files: ${{ steps.get_version.outputs.VERSION }}.zip
